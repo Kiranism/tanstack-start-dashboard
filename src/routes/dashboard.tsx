@@ -49,7 +49,9 @@ function DashboardLayout() {
         <SidebarInset
           id='main-content'
           tabIndex={-1}
-          className='min-h-0 min-w-0 overflow-hidden outline-none md:ring-1 md:ring-foreground/10'
+          // Collapsed, the icon rail box is 2px wider than its spacer: a 2px margin (not the
+          // default 8px) leaves the same 8px gap on both sides of the rail
+          className='min-h-0 min-w-0 overflow-hidden outline-none md:ring-1 md:ring-foreground/10 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-0.5'
         >
           <Header />
           <InfobarProvider defaultOpen={false} className='min-h-0'>

@@ -21,7 +21,6 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-  SidebarRail,
   useSidebar
 } from '@/components/ui/sidebar';
 import { navGroups } from '@/config/nav-config';
@@ -33,15 +32,16 @@ import { Link, useLocation, useRouteContext, useRouter } from '@tanstack/react-r
 import { Icons } from '../icons';
 
 // Nav styling lives here so ui/sidebar.tsx stays identical to upstream.
-// Active = soft pill + medium weight + primary-coloured icon; hover is a lighter pill.
+// Active = soft pill + medium weight + primary-coloured icon. Hover is the same pill at 30%,
+// so a hovered item never reads as a second active one (theme pills are tuned for this).
 const itemClass =
-  'text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent [&>svg]:text-sidebar-foreground/60 data-active:[&>svg:first-child]:text-sidebar-primary';
+  'text-sidebar-foreground/80 hover:bg-sidebar-accent/30 hover:text-sidebar-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent [&>svg]:text-sidebar-foreground/60 data-active:[&>svg:first-child]:text-sidebar-primary';
 // A parent whose child is the current page gets weight + icon colour, but not the pill:
 // only the actual page is highlighted, so there's one pill per screen.
 const branchActiveClass =
   'font-medium text-sidebar-foreground [&>svg:first-child]:text-sidebar-primary';
 const subItemClass =
-  'text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent';
+  'text-sidebar-foreground/80 hover:bg-sidebar-accent/30 hover:text-sidebar-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent';
 // 4px horizontal padding on the icon rail lets 32px buttons fit the 2.375rem rail
 const railPadding = 'group-data-[collapsible=icon]:px-1';
 
@@ -90,7 +90,6 @@ export default function AppSidebar() {
       <SidebarFooter className={railPadding}>
         <NavUser />
       </SidebarFooter>
-      <SidebarRail className='hover:after:bg-transparent' />
     </Sidebar>
   );
 }
