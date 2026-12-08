@@ -311,6 +311,10 @@ function NavUser() {
                 <Icons.notification />
                 Notifications
               </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => router.navigate({ to: '/dashboard/settings' })}>
+                <Icons.settings />
+                Settings
+              </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>

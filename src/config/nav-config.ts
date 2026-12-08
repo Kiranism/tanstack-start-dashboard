@@ -122,6 +122,12 @@ export const navGroups: NavGroup[] = [
             url: '/dashboard/notifications',
             icon: 'notification',
             shortcut: ['n', 'n']
+          },
+          {
+            title: 'Settings',
+            url: '/dashboard/settings',
+            icon: 'settings',
+            shortcut: ['s', 's']
           }
         ]
       }

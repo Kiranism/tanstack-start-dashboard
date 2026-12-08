@@ -94,6 +94,7 @@ _If you are looking for a Next.js dashboard template, here is the [repo](https:/
 | [Kanban Board](/dashboard/kanban)             | Drag n Drop task management board with dnd-kit and Zustand. Column sorting, task cards with priority badges.               |
 | [Chat](/dashboard/chat)                       | Messaging UI with conversation list, message bubbles, quick replies, file attachments.                                     |
 | [Notifications](/dashboard/notifications)     | Notification center with bell icon badge, popover preview, and dedicated full page with tabs.                              |
+| [Settings](/dashboard/settings)               | Settings with Profile, Account, Appearance and Notifications pages. Built on the form system with async username check, live theme and mode cards, and a danger zone with typed confirmation. |
 | [Forms](/dashboard/forms/basic)               | Basic, Multi-step, Sheet/Dialog, and Advanced form patterns with TanStack Form + Zod.                                      |
 | [Not Found](/notfound)                        | Custom 404 page via TanStack Router's `defaultNotFoundComponent`.                                                          |
 
@@ -116,6 +117,7 @@ src/
 │       ├── kanban.tsx             # Task board page
 │       ├── chat.tsx               # Messaging page
 │       ├── notifications.tsx      # Notifications page
+│       ├── settings.tsx           # Settings layout (+ settings/ sub-pages)
 │       ├── forms/                 # Form examples
 │       └── elements/              # UI showcase
 │
@@ -133,6 +135,7 @@ src/
 │   ├── kanban/                    # Drag-drop task board
 │   ├── chat/                      # Messaging (conversations, bubbles, composer)
 │   ├── notifications/             # Notification center & store
+│   ├── settings/                  # Settings forms (demo data)
 │   ├── auth/                      # Session, sign in/up/out server functions, auth middleware, forms
 │   └── forms/                     # Form showcases
 │
