@@ -105,6 +105,13 @@ export const navGroups: NavGroup[] = [
         icon: 'palette',
         isActive: false,
         items: []
+      },
+      {
+        title: 'Error & Empty States',
+        url: '/dashboard/elements/states',
+        icon: 'warning',
+        isActive: false,
+        items: []
       }
     ]
   },

@@ -6,6 +6,13 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { NotificationCard } from '@/components/ui/notification-card';
 import { useNotificationStore } from '../utils/store';
 import { useRouter } from '@tanstack/react-router';
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle
+} from '@/components/ui/empty';
 
 const MAX_VISIBLE = 5;
 
@@ -68,12 +75,15 @@ export function NotificationCenter() {
         </div>
         <ScrollArea className='h-[400px]'>
           {notifications.length === 0 ? (
-            <div className='flex flex-col items-center justify-center gap-3 py-12'>
-              <div className='flex size-10 items-center justify-center rounded-full bg-muted'>
-                <Icons.notification className='size-5 text-muted-foreground' />
-              </div>
-              <p className='text-sm text-muted-foreground'>No notifications yet</p>
-            </div>
+            <Empty className='py-12'>
+              <EmptyHeader>
+                <EmptyMedia variant='icon'>
+                  <Icons.notification />
+                </EmptyMedia>
+                <EmptyTitle>No notifications yet</EmptyTitle>
+                <EmptyDescription>We’ll let you know when something needs you.</EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           ) : (
             <div className='flex flex-col gap-0.5 p-1'>
               {visibleNotifications.map((notification) => (

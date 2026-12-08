@@ -6,6 +6,8 @@ import { InfoSidebar } from '@/components/layout/info-sidebar';
 import { InfobarProvider } from '@/components/ui/infobar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import type { CSSProperties } from 'react';
+import PageContainer from '@/components/layout/page-container';
+import { NotFoundState } from '@/components/status-states';
 
 export const Route = createFileRoute('/dashboard')({
   // Guard every /dashboard route. Returning the user narrows it to non-null
@@ -26,7 +28,13 @@ export const Route = createFileRoute('/dashboard')({
       { name: 'robots', content: 'noindex, nofollow' }
     ]
   }),
-  component: DashboardLayout
+  component: DashboardLayout,
+  // Unknown /dashboard/* URLs render this inside the sidebar and header
+  notFoundComponent: () => (
+    <PageContainer>
+      <NotFoundState className='py-16' />
+    </PageContainer>
+  )
 });
 
 function DashboardLayout() {

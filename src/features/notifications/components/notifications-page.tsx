@@ -5,6 +5,13 @@ import { NotificationCard } from '@/components/ui/notification-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useHydrated, useRouter } from '@tanstack/react-router';
 import { useNotificationStore } from '../utils/store';
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle
+} from '@/components/ui/empty';
 
 const actionRoutes: Record<string, string> = {
   view: '/dashboard/overview',
@@ -26,13 +33,21 @@ export default function NotificationsPage() {
   const unreadNotifications = notifications.filter((n) => n.status === 'unread');
   const readNotifications = notifications.filter((n) => n.status === 'read');
 
-  const renderList = (items: typeof notifications) => {
+  const renderList = (
+    items: typeof notifications,
+    empty: { title: string; description: string }
+  ) => {
     if (items.length === 0) {
       return (
-        <div className='flex flex-col items-center justify-center py-16'>
-          <Icons.notification className='mb-3 h-10 w-10 text-muted-foreground/40' />
-          <p className='text-sm text-muted-foreground'>No notifications</p>
-        </div>
+        <Empty className='border py-16'>
+          <EmptyHeader>
+            <EmptyMedia variant='icon'>
+              <Icons.notification />
+            </EmptyMedia>
+            <EmptyTitle>{empty.title}</EmptyTitle>
+            <EmptyDescription>{empty.description}</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       );
     }
 
@@ -80,13 +95,22 @@ export default function NotificationsPage() {
           <TabsTrigger value='read'>Read ({readNotifications.length})</TabsTrigger>
         </TabsList>
         <TabsContent value='all' className='mt-4'>
-          {renderList(notifications)}
+          {renderList(notifications, {
+            title: 'No notifications yet',
+            description: 'Mentions, task updates and billing notices will show up here.'
+          })}
         </TabsContent>
         <TabsContent value='unread' className='mt-4'>
-          {renderList(unreadNotifications)}
+          {renderList(unreadNotifications, {
+            title: 'You’re all caught up',
+            description: 'No unread notifications. New ones will appear here.'
+          })}
         </TabsContent>
         <TabsContent value='read' className='mt-4'>
-          {renderList(readNotifications)}
+          {renderList(readNotifications, {
+            title: 'Nothing read yet',
+            description: 'Notifications you mark as read move here.'
+          })}
         </TabsContent>
       </Tabs>
     </PageContainer>

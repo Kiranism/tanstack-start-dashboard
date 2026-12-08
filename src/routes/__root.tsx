@@ -17,6 +17,7 @@ import { currentUserQueryOptions } from '@/features/auth/api/queries';
 import { seo } from '@/lib/seo';
 
 import appCss from '@/styles/globals.css?url';
+import { NotFoundState } from '@/components/status-states';
 
 const META_THEME_COLORS = {
   light: '#ffffff',
@@ -63,7 +64,13 @@ export const Route = createRootRouteWithContext<{
   staleTime: Infinity,
   // The shell renders the <html> document around every match, including
   // errors and not-found pages, so they keep the theme and styles.
-  shellComponent: RootDocument
+  shellComponent: RootDocument,
+  // Unmatched URLs outside /dashboard (dashboard.tsx has its own, inside the shell)
+  notFoundComponent: () => (
+    <main className='flex min-h-dvh items-center justify-center p-6'>
+      <NotFoundState />
+    </main>
+  )
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {

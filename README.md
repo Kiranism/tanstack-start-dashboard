@@ -95,6 +95,7 @@ _If you are looking for a Next.js dashboard template, here is the [repo](https:/
 | [Chat](/dashboard/chat)                       | Messaging UI with conversation list, message bubbles, quick replies, file attachments.                                     |
 | [Notifications](/dashboard/notifications)     | Notification center with bell icon badge, popover preview, and dedicated full page with tabs.                              |
 | [Settings](/dashboard/settings)               | Settings with Profile, Account, Appearance and Notifications pages. Built on the form system with async username check, live theme and mode cards, and a danger zone with typed confirmation. |
+| [Error & Empty States](/dashboard/elements/states) | 404 (inside the dashboard and site-wide), error page with retry, 403, maintenance, and empty states, all built on shadcn’s Empty component. |
 | [Forms](/dashboard/forms/basic)               | Basic, Multi-step, Sheet/Dialog, and Advanced form patterns with TanStack Form + Zod.                                      |
 | [Not Found](/notfound)                        | Custom 404 page via TanStack Router's `defaultNotFoundComponent`.                                                          |
 
