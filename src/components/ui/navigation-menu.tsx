@@ -2,7 +2,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/naviga
 import { cva } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
-import { IconChevronDown } from '@tabler/icons-react';
+import { CaretDownIcon } from '@phosphor-icons/react';
 
 function NavigationMenu({
   align = 'start',
@@ -67,7 +67,7 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}{' '}
-      <IconChevronDown
+      <CaretDownIcon
         className='relative top-px ml-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180'
         aria-hidden='true'
       />

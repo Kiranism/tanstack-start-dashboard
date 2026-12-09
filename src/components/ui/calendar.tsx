@@ -3,7 +3,7 @@ import { DayPicker, getDefaultClassNames, type DayButton, type Locale } from 're
 
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { IconChevronLeft, IconChevronRight, IconChevronDown } from '@tabler/icons-react';
+import { CaretDownIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 
 function Calendar({
   className,
@@ -116,14 +116,14 @@ function Calendar({
         },
         Chevron: ({ className, orientation, ...props }) => {
           if (orientation === 'left') {
-            return <IconChevronLeft className={cn('size-4', className)} {...props} />;
+            return <CaretLeftIcon className={cn('size-4', className)} {...props} />;
           }
 
           if (orientation === 'right') {
-            return <IconChevronRight className={cn('size-4', className)} {...props} />;
+            return <CaretRightIcon className={cn('size-4', className)} {...props} />;
           }
 
-          return <IconChevronDown className={cn('size-4', className)} {...props} />;
+          return <CaretDownIcon className={cn('size-4', className)} {...props} />;
         },
         DayButton: ({ ...props }) => <CalendarDayButton locale={locale} {...props} />,
         WeekNumber: ({ children, ...props }) => {

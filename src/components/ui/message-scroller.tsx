@@ -8,7 +8,7 @@ import {
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { IconArrowDown } from '@tabler/icons-react';
+import { ArrowDownIcon } from '@phosphor-icons/react';
 
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
@@ -105,7 +105,7 @@ function MessageScrollerButton({
     >
       {children ?? (
         <>
-          <IconArrowDown />
+          <ArrowDownIcon />
           <span className='sr-only'>
             {direction === 'end' ? 'Scroll to end' : 'Scroll to start'}
           </span>

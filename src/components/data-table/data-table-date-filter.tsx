@@ -11,7 +11,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { useDirection } from '@/components/ui/direction';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
-import { IconCircleX, IconCalendar } from '@tabler/icons-react';
+import { CalendarBlankIcon, XCircleIcon } from '@phosphor-icons/react';
 
 type DateSelection = Date[] | DateRange;
 
@@ -189,10 +189,10 @@ function DataTableDateFilterContent<TData extends RowData>({
             className='rounded-sm opacity-70 transition-opacity hover:opacity-100'
             onClick={onReset}
           >
-            <IconCircleX />
+            <XCircleIcon />
           </span>
         ) : (
-          <IconCalendar />
+          <CalendarBlankIcon />
         )}
         {label}
       </PopoverTrigger>

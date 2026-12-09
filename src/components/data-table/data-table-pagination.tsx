@@ -17,11 +17,11 @@ import {
   SelectValue
 } from '@/components/ui/select';
 import {
-  IconChevronsLeft,
-  IconChevronLeft,
-  IconChevronRight,
-  IconChevronsRight
-} from '@tabler/icons-react';
+  CaretDoubleLeftIcon,
+  CaretDoubleRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon
+} from '@phosphor-icons/react';
 
 interface DataTablePaginationProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
@@ -146,7 +146,7 @@ function DataTablePaginationContent<TData extends RowData>({
             onClick={() => table.setPageIndex(0)}
             disabled={!canPreviousPage}
           >
-            <IconChevronsLeft className='rtl:rotate-180' />
+            <CaretDoubleLeftIcon className='rtl:rotate-180' />
           </Button>
           <Button
             aria-label='Go to previous page'
@@ -156,7 +156,7 @@ function DataTablePaginationContent<TData extends RowData>({
             onClick={() => table.previousPage()}
             disabled={!canPreviousPage}
           >
-            <IconChevronLeft className='rtl:rotate-180' />
+            <CaretLeftIcon className='rtl:rotate-180' />
           </Button>
           <Button
             aria-label='Go to next page'
@@ -166,7 +166,7 @@ function DataTablePaginationContent<TData extends RowData>({
             onClick={() => table.nextPage()}
             disabled={!canNextPage}
           >
-            <IconChevronRight className='rtl:rotate-180' />
+            <CaretRightIcon className='rtl:rotate-180' />
           </Button>
           <Button
             aria-label='Go to last page'
@@ -176,7 +176,7 @@ function DataTablePaginationContent<TData extends RowData>({
             onClick={() => table.setPageIndex(pageCount - 1)}
             disabled={!canNextPage}
           >
-            <IconChevronsRight className='rtl:rotate-180' />
+            <CaretDoubleRightIcon className='rtl:rotate-180' />
           </Button>
         </div>
       </div>

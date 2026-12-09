@@ -2,7 +2,7 @@ import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { useSidebar } from '@/components/ui/sidebar';
 
-// The icon shows what the click will do: close an open sidebar, open a closed one
+// Outline panel while the sidebar is open, filled panel while it is closed
 export function SidebarToggle() {
   const { open, openMobile, isMobile, toggleSidebar } = useSidebar();
   const sidebarOpen = isMobile ? openMobile : open;
@@ -16,7 +16,7 @@ export function SidebarToggle() {
       aria-expanded={sidebarOpen}
       onClick={toggleSidebar}
     >
-      {sidebarOpen ? <Icons.panelLeftClose /> : <Icons.panelLeftOpen />}
+      {sidebarOpen ? <Icons.panelLeftClose /> : <Icons.panelLeftOpen weight='fill' />}
     </Button>
   );
 }

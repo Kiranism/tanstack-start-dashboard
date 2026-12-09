@@ -14,7 +14,7 @@ import {
   ComboboxItem,
   ComboboxList
 } from '@/components/ui/combobox';
-import { IconSettings } from '@tabler/icons-react';
+import { GearIcon } from '@phosphor-icons/react';
 
 interface ColumnOption {
   value: string;
@@ -79,7 +79,7 @@ export function DataTableViewOptions<TData extends RowData>({
               />
             }
           >
-            <IconSettings className='text-muted-foreground' />
+            <GearIcon className='text-muted-foreground' />
             View
           </ComboboxPrimitive.Trigger>
           <ComboboxContent

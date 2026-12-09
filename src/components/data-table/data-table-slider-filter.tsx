@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';
 import { Slider } from '@/components/ui/slider';
-import { IconCircleX, IconCirclePlus } from '@tabler/icons-react';
+import { PlusCircleIcon, XCircleIcon } from '@phosphor-icons/react';
 
 interface Range {
   min: number;
@@ -163,10 +163,10 @@ function DataTableSliderFilterContent<TData extends RowData>({
             className='rounded-sm opacity-70 transition-opacity hover:opacity-100'
             onClick={onReset}
           >
-            <IconCircleX />
+            <XCircleIcon />
           </span>
         ) : (
-          <IconCirclePlus />
+          <PlusCircleIcon />
         )}
         <span>{title}</span>
         {columnFilterValue ? (

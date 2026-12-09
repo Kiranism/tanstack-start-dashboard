@@ -7,7 +7,7 @@ import {
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb';
 import { useBreadcrumbs } from '@/hooks/use-breadcrumbs';
-import { Icons } from '@/components/icons';
+import { Link } from '@tanstack/react-router';
 import { Fragment } from 'react';
 
 export function Breadcrumbs() {
@@ -21,14 +21,10 @@ export function Breadcrumbs() {
           <Fragment key={item.title}>
             {index !== items.length - 1 && (
               <BreadcrumbItem className='hidden md:block'>
-                <BreadcrumbLink href={item.link}>{item.title}</BreadcrumbLink>
+                <BreadcrumbLink render={<Link to={item.link} />}>{item.title}</BreadcrumbLink>
               </BreadcrumbItem>
             )}
-            {index < items.length - 1 && (
-              <BreadcrumbSeparator className='hidden md:block'>
-                <Icons.slash />
-              </BreadcrumbSeparator>
-            )}
+            {index < items.length - 1 && <BreadcrumbSeparator className='hidden md:block' />}
             {index === items.length - 1 && (
               <BreadcrumbItem className='min-w-0'>
                 <BreadcrumbPage className='truncate font-medium'>{item.title}</BreadcrumbPage>

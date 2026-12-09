@@ -10,7 +10,7 @@ import { DataTableSliderFilter } from '@/components/data-table/data-table-slider
 import { DataTableViewOptions } from '@/components/data-table/data-table-view-options';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { IconX } from '@tabler/icons-react';
+import { XIcon } from '@phosphor-icons/react';
 
 interface DataTableToolbarProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
@@ -51,7 +51,7 @@ export function DataTableToolbar<TData extends RowData>({
                 className='border-dashed'
                 onClick={onReset}
               >
-                <IconX />
+                <XIcon />
                 Reset
               </Button>
             )

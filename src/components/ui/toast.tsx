@@ -4,13 +4,13 @@ import { Toast as ToastPrimitive } from '@base-ui/react/toast';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
-  IconX,
-  IconCircleCheck,
-  IconInfoCircle,
-  IconAlertTriangle,
-  IconAlertOctagon,
-  IconLoader
-} from '@tabler/icons-react';
+  CheckCircleIcon,
+  InfoIcon,
+  SpinnerIcon,
+  WarningIcon,
+  XCircleIcon,
+  XIcon
+} from '@phosphor-icons/react';
 
 const toast = ToastPrimitive.createToastManager();
 
@@ -127,7 +127,7 @@ function ToastClose({
       )}
       {...props}
     >
-      {children ?? <IconX aria-hidden='true' />}
+      {children ?? <XIcon aria-hidden='true' />}
     </ToastPrimitive.Close>
   );
 }
@@ -136,23 +136,23 @@ function ToastIcon({ type }: { type: string | undefined }) {
   let icon: React.ReactNode = null;
 
   if (type === 'success') {
-    icon = <IconCircleCheck aria-hidden='true' />;
+    icon = <CheckCircleIcon aria-hidden='true' />;
   }
 
   if (type === 'info') {
-    icon = <IconInfoCircle aria-hidden='true' />;
+    icon = <InfoIcon aria-hidden='true' />;
   }
 
   if (type === 'warning') {
-    icon = <IconAlertTriangle aria-hidden='true' />;
+    icon = <WarningIcon aria-hidden='true' />;
   }
 
   if (type === 'error') {
-    icon = <IconAlertOctagon className='text-destructive' aria-hidden='true' />;
+    icon = <XCircleIcon className='text-destructive' aria-hidden='true' />;
   }
 
   if (type === 'loading') {
-    icon = <IconLoader className='animate-spin' aria-hidden='true' />;
+    icon = <SpinnerIcon className='animate-spin' aria-hidden='true' />;
   }
 
   if (!icon) {

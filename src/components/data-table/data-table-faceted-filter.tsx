@@ -18,7 +18,7 @@ import {
   ComboboxSeparator
 } from '@/components/ui/combobox';
 import { Separator } from '@/components/ui/separator';
-import { IconCircleX, IconCirclePlus } from '@tabler/icons-react';
+import { PlusCircleIcon, XCircleIcon } from '@phosphor-icons/react';
 
 interface DataTableFacetedFilterProps<TData extends RowData, TValue> {
   column?: Column<DataTableFeatures, TData, TValue>;
@@ -105,10 +105,10 @@ function DataTableFacetedFilterContent<TData extends RowData, TValue>({
             onMouseDown={(event) => event.stopPropagation()}
             onClick={onReset}
           >
-            <IconCircleX />
+            <XCircleIcon />
           </span>
         ) : (
-          <IconCirclePlus />
+          <PlusCircleIcon />
         )}
         {title}
         {hasSelection && (

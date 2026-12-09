@@ -17,7 +17,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IconChevronDown, IconChevronUp, IconSelector, IconEyeClosed } from '@tabler/icons-react';
+import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon, EyeSlashIcon } from '@phosphor-icons/react';
 
 interface DataTableColumnHeaderProps<TData extends RowData, TValue> extends React.ComponentProps<
   typeof DropdownMenuTrigger
@@ -97,11 +97,11 @@ function DataTableColumnHeaderMenu<TData extends RowData, TValue>({
         {label}
         {column.getCanSort() &&
           (sortDirection === 'desc' ? (
-            <IconChevronDown />
+            <CaretDownIcon />
           ) : sortDirection === 'asc' ? (
-            <IconChevronUp />
+            <CaretUpIcon />
           ) : (
-            <IconSelector />
+            <CaretUpDownIcon />
           ))}
       </DropdownMenuTrigger>
       <DropdownMenuContent dir={dir} align='start' className='w-28 data-closed:fill-mode-forwards'>
@@ -112,7 +112,7 @@ function DataTableColumnHeaderMenu<TData extends RowData, TValue>({
               checked={sortDirection === 'asc'}
               onClick={() => onSortDirectionChange('asc')}
             >
-              <IconChevronUp />
+              <CaretUpIcon />
               Asc
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
@@ -120,7 +120,7 @@ function DataTableColumnHeaderMenu<TData extends RowData, TValue>({
               checked={sortDirection === 'desc'}
               onClick={() => onSortDirectionChange('desc')}
             >
-              <IconChevronDown />
+              <CaretDownIcon />
               Desc
             </DropdownMenuCheckboxItem>
           </>
@@ -131,7 +131,7 @@ function DataTableColumnHeaderMenu<TData extends RowData, TValue>({
             checked={!isVisible}
             onClick={() => column.toggleVisibility(false)}
           >
-            <IconEyeClosed />
+            <EyeSlashIcon />
             Hide
           </DropdownMenuCheckboxItem>
         )}
