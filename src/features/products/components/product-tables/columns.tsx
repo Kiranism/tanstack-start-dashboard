@@ -13,17 +13,18 @@ export const columns: ColumnDef<DataTableFeatures, Product>[] = [
   {
     accessorKey: 'photo_url',
     header: 'IMAGE',
-    cell: ({ row }) => {
-      return (
-        <div className='relative aspect-square'>
-          <img
-            src={row.getValue('photo_url')}
-            alt={row.getValue('name')}
-            className='h-full w-full rounded-lg object-cover'
-          />
-        </div>
-      );
-    }
+    // Fixed size: a percentage height inside a table cell isn't resolved by
+    // Safari, which falls back to the photo's natural height (600px rows).
+    cell: ({ row }) => (
+      <img
+        src={row.getValue('photo_url')}
+        alt={row.getValue('name')}
+        width={44}
+        height={44}
+        loading='lazy'
+        className='size-11 max-w-none shrink-0 rounded-lg object-cover'
+      />
+    )
   },
   {
     id: 'name',
